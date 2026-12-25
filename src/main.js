@@ -34,13 +34,13 @@ form.addEventListener('submit', event => {
   makeOrder(delay, shouldResolve)
     .then(delay => { 
       row.className = 'row-ok';
-      row.textContent = '✅ Капучино · готове · 2000 ms'
+      row.textContent = `✅ ${drink} · готове · 2000 ms`;
     })
     .catch(delay => { 
       row.className = 'row-err';
-      row.textContent = '❌ Капучино · скасовано · 2000 ms';
+      row.textContent = `❌ ${drink} · скасовано · 2000 ms`;
     })
     .finally(() => { 
-      row.textContent = `· ${new Date().toLocaleTimeString("uk-UA")}`
+      row.textContent += ` · ${new Date().toLocaleTimeString("uk-UA")}`;
     });
 });
