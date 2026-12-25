@@ -34,11 +34,11 @@ form.addEventListener('submit', event => {
   makeOrder(delay, shouldResolve)
     .then(delay => { 
       row.className = 'row-ok';
-      row.textContent = `✅ ${drink} · готове · 2000 ms`;
+      row.textContent = `✅ ${drink} · готове · ${delay} ms`;
     })
     .catch(delay => { 
       row.className = 'row-err';
-      row.textContent = `❌ ${drink} · скасовано · 2000 ms`;
+      row.textContent = `❌ ${drink} · скасовано · ${delay} ms`;
     })
     .finally(() => { 
       row.textContent += ` · ${new Date().toLocaleTimeString("uk-UA")}`;
